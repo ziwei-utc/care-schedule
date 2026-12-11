@@ -1,16 +1,13 @@
-# Care Schedule — Render Free Tier
+# Care Schedule V2.1 — 无访问码 / Public sign-up
 
-## Existing Render service (recommended to preserve your URL)
-1. Back up any existing SQLite registrations before redeploying. This release starts with an empty PostgreSQL table; it does not migrate SQLite automatically.
-2. Replace the files at the root of your existing GitHub repository with the files in this archive. Commit changes.
-3. In Render choose New > PostgreSQL, name it care-schedule-db, select Free and the same region as your web service. Create it and copy its Internal Database URL.
-4. In your existing web service > Environment, add DATABASE_URL with that internal URL and ACCESS_CODE with a strong private group code. Remove DB_PATH if present. Save and deploy. Keep Free instance type, build `pip install -r requirements.txt`, start `gunicorn --workers 1 --bind 0.0.0.0:$PORT app:app`.
-5. Open your existing public URL, join, add a test entry, refresh on another device, then clear the test entry. Export CSV and test after a restart.
+1. 先使用旧版导出 CSV 并备份 PostgreSQL；暂停报名。
+2. 将本 ZIP 内五个文件覆盖到现有 GitHub 仓库。不要创建新的 Render 服务或数据库。
+3. 保留 DATABASE_URL 和强 ADMIN_PASSWORD。ACCESS_CODE 不再使用，部署成功后可删除。
+4. Render → Manual Deploy → Deploy latest commit。
+5. 打开原网址，无需访问码。使用两个独立浏览器测试报名、本人修改、他人无法修改；管理员登录后可修改全部记录及导出 CSV。
 
-## New deployment via Blueprint (alternative, not needed for existing service)
-Upload all files to the root of a private GitHub repository. In Render choose New > Blueprint, connect the repository, review both resources as Free, supply ACCESS_CODE when prompted, and deploy. render.yaml links DATABASE_URL automatically. Avoid creating duplicate services if you already have one. Review the pricing and region before confirming.
+数据库结构及 V2 迁移逻辑保持不变。V2 报名身份继续有效（同一域名及浏览器 Cookie）；V1 旧记录仅管理员可修改。Cookie 清除或更换浏览器后请联系管理员。
 
-## Notes
-Free web services may sleep; free PostgreSQL expires (historically 30 days; verify current dashboard). Export CSV regularly and before expiry. No persistent disk is needed. All members with the code can edit all slots. Keep the code private; do not include sensitive details. The public landing page displays the schedule title, but entries require the code. The code is not a personal login. PostgreSQL atomic conditional writes prevent stale updates. No live Render or WeChat/LINE test was performed.
+网站公开：任何获得链接的人都能查看姓名及报名。noindex 和 robots.txt 仅请求搜索引擎不索引，不是访问保护。没有新增频率限制或活动结束自动关闭功能。管理员可删除异常报名。不要填写敏感信息。
 
-Local: install requirements, set DATABASE_URL to a running PostgreSQL connection string and ACCESS_CODE, run python app.py, visit http://127.0.0.1:8000.
+未连接线上 PostgreSQL 或部署线上网站。免费数据库到期前备份。

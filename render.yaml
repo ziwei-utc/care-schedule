@@ -7,7 +7,7 @@ services:
     startCommand: gunicorn --workers 1 --bind 0.0.0.0:$PORT app:app
     healthCheckPath: /health
     envVars:
-      - key: ACCESS_CODE
+      - key: ADMIN_PASSWORD
         sync: false
       - key: DATABASE_URL
         fromDatabase:
