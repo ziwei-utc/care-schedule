@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: care-schedule
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    envVars:
+      - key: ACCESS_CODE
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: care-schedule-db
+          property: connectionString
+databases:
+  - name: care-schedule-db
+    plan: free
